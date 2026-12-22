@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cifra o descifra archivos usando algoritmos criptográficos simétricos y asimétricos" />
+  <link rel="stylesheet" href="../Estilos/Esti-Archivos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>CryptoSystem — Cifrar Archivos</title>
+</head>
+
+<body>
+  <!-- Partículas de fondo -->
+  <div class="bg-particles" id="bg-particles"></div>
+
+  <!-- Barra de navegación -->
+  <nav class="navbar" id="navbar">
+    <a href="Menu.html" class="nav-back" id="nav-back">
+      <span class="back-icon">←</span>
+      <span>Menú Principal</span>
+    </a>
+    <span class="nav-title"> Sistema de Cifrado de Archivos</span>
+    <a href="Imagenes.html" class="nav-link-alt" id="nav-imagenes"> Imágenes</a>
+  </nav>
+
+  <main class="main-content" id="main-content">
+    <!-- PASO 1: Seleccionar archivo -->
+    <section class="card" id="card-archivo">
+      <div class="card-header">
+        <h2 class="card-title">Selecciona el archivo</h2>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-zone-prompt" id="drop-prompt">
+          <img src="../img/carpeta-abierta.png" alt="Icono de imagen" class="nav-icon" />
+          <p class="drop-text">Arrastra tu archivo aquí o <span class="drop-link">haz clic para seleccionar</span></p>
+          <p class="drop-hint">.txt, .pdf, .docx, .xlsx o cualquier archivo</p>
+        </div>
+        <div class="file-preview" id="file-preview" style="display:none;">
+          <img src="../img/archivo (1).png" alt="Icono de imagen" class="nav-icon" />
+          <div class="file-info">
+            <span class="file-name" id="file-name"></span>
+            <span class="file-size" id="file-size"></span>
+          </div>
+          <button class="btn-remove" id="btn-remove" aria-label="Quitar archivo">✕</button>
+        </div>
+        <input type="file" id="file-input" hidden />
+      </div>
+    </section>
+
+    <!-- PASO 2: Elegir algoritmo -->
+    <section class="card" id="card-algoritmo">
+      <div class="card-header">
+        <h2 class="card-title">Eliga el algoritmo</h2>
+      </div>
+
+      <!-- Tabs de tipo -->
+      <div class="tabs" id="tabs-tipo">
+        <button class="tab active" data-tipo="simetrico" id="tab-simetrico">
+          <span class="tab-icon"></span> Simétricos
+        </button>
+        <button class="tab" data-tipo="asimetrico" id="tab-asimetrico">
+          <span class="tab-icon"></span> Asimétricos
+        </button>
+      </div>
+
+      <!-- Algoritmos simétricos -->
+      <div class="algo-grid" id="grid-simetrico">
+        <button class="algo-card selected" data-algo="rijndael" id="algo-rijndael">
+          <span class="algo-name">Rijndael</span>
+          <span class="algo-detail">AES · 128/256 bit</span>
+        </button>
+        <button class="algo-card" data-algo="tripledes" id="algo-tripledes">
+          <span class="algo-name">Triple DES</span>
+          <span class="algo-detail">3DES · 168 bit</span>
+        </button>
+        <button class="algo-card" data-algo="rc2" id="algo-rc2">
+          <span class="algo-name">RC2</span>
+          <span class="algo-detail">40–128 bit</span>
+        </button>
+      </div>
+
+      <!-- Algoritmos asimétricos -->
+      <div class="algo-grid hidden" id="grid-asimetrico">
+        <button class="algo-card" data-algo="rsa" id="algo-rsa">
+          <span class="algo-name">RSA</span>
+          <span class="algo-detail">Par de llaves</span>
+        </button>
+        <button class="algo-card" data-algo="dsa" id="algo-dsa">
+          <span class="algo-name">DSA</span>
+          <span class="algo-detail">Firma digital</span>
+        </button>
+        <button class="algo-card" data-algo="ecdh" id="algo-ecdh">
+          <span class="algo-name">ECDH</span>
+          <span class="algo-detail">Intercambio llaves</span>
+        </button>
+      </div>
+
+      <!-- Info del algoritmo seleccionado -->
+      <div class="algo-info" id="algo-info">
+        <span class="info-icon"></span>
+        <span class="info-text" id="info-text">Rijndael (AES) — cifrado simétrico de bloque. Usa la misma clave para encriptar y desencriptar. Ideal para archivos de cualquier tamaño.</span>
+      </div>
+    </section>
+
+    <!-- PASO 3: Configurar operación -->
+    <section class="card" id="card-operacion">
+      <div class="card-header">
+        <h2 class="card-title">Eliga el Modo</h2>
+      </div>
+
+      <!--  Encriptar o Desencriptar -->
+      <div class="operation-tabs" id="operation-tabs">
+        <button class="op-tab active" data-op="encrypt" id="op-encrypt">
+           Encriptar
+        </button>
+        <button class="op-tab" data-op="decrypt" id="op-decrypt">
+           Desencriptar
+        </button>
+      </div>
+
+      <!-- Sección para simétricos: clave secreta -->
+      <div class="key-section" id="key-section-symmetric">
+        <label class="field-label" for="input-key">Clave secreta</label>
+        <div class="input-wrapper">
+          <input type="password" id="input-key" class="input-field" placeholder="Ingresa tu clave aquí..." autocomplete="off" />
+          <button class="btn-toggle-pass" id="btn-toggle-pass" aria-label="Mostrar clave">
+            <img src="../img/esconder.png" alt="Mostrar/Ocultar" class="icono-ojo"/>
+          </button>
+        </div>
+        <p class="field-hint" id="key-hint">AES requiere clave de 16, 24 o 32 caracteres</p>
+      </div>
+
+      <!-- eccion de llave asimetrica -->
+      <div class="key-section hidden" id="key-section-asymmetric">
+        <div class="key-actions">
+          <button class="btn-generate-keys" id="btn-generate-keys">
+           Generar nuevas llaves XML
+          </button>
+          <span class="key-separator">o</span>
+          <span class="key-upload-hint">sube llaves existentes:</span>
+        </div>
+
+        <!-- Llave pública -->
+        <div class="key-upload-row">
+          <label class="field-label"> Llave pública (.xml)</label>
+          <div class="key-file-zone" id="zone-public-key">
+            <span class="key-file-prompt" id="prompt-public">Haz clic aqui para subir tu llave pública</span>
+            <span class="key-file-name hidden" id="name-public"></span>
+            <input type="file" id="input-public-key" accept=".xml" hidden />
+          </div>
+        </div>
+
+        <!-- Llave privada -->
+        <div class="key-upload-row">
+          <label class="field-label"> Llave privada (.xml)</label>
+          <div class="key-file-zone" id="zone-private-key">
+            <span class="key-file-prompt" id="prompt-private">Haz clic aqui para subir tu llave privada</span>
+            <span class="key-file-name hidden" id="name-private"></span>
+            <input type="file" id="input-private-key" accept=".xml" hidden />
+          </div>
+        </div>
+
+        <!-- Resultado de generar llaves -->
+        <div class="generated-keys hidden" id="generated-keys">
+          <p class="gen-keys-title"> Llaves generadas exitosamente</p>
+          <div class="gen-keys-actions">
+            <button class="btn-download-key" id="btn-download-public"> Descargar llave pública</button>
+            <button class="btn-download-key" id="btn-download-private"> Descargar llave privada</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón de ejecutar -->
+    <button class="btn-execute" id="btn-execute" disabled>
+      <span class="btn-execute-text" id="btn-execute-text">Encriptar archivo</span>
+    </button>
+
+    <!-- Resultado -->
+    <section class="card card-result hidden" id="card-result">
+      <div class="card-header">
+        <span class="step-check">✓</span>
+        <h2 class="card-title">Resultado</h2>
+      </div>
+      <div class="result-content" id="result-content">
+        <div class="result-status" id="result-status">
+            <span class="result-icon" id="result-icon"></span>
+          <span class="result-message" id="result-message">Archivo cifrado exitosamente</span>
+        </div>
+        <div class="result-details" id="result-details"></div>
+        <button class="btn-download" id="btn-download">
+           Descargar archivo resultado
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../Java/archivos.js"></script>
+</body>
+
+</html>

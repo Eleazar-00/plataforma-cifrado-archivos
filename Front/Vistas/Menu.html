@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de cifrado criptográfico — Elige entre algoritmos simétricos y asimétricos" />
+  <link rel="stylesheet" href="../Estilos/Esti-Menu.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <title>CryptoSystem — Menú Principal</title>
+</head>
+
+<body>
+
+  <!-- barra de navegacion -->
+  <nav class="barra-navegacion" id="barra-navegacion">
+    <div class="menu-izquierdo">
+      <span class="logo"> Criptografia</span>
+  </nav>
+
+  <!-- paneles -->
+  <main class="contenedor" id="contenedor">
+
+    <!-- 1. Rijndael (AES) -->
+    <div class="panel activo" id="panel-rijndael"
+      style="background-image: url('../img/rijndael.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge simetrico">SIMÉTRICO</span>
+        <h3 class="titulo">RIJNDAEL<br>AES</h3>
+        <p class="descripcion-algo">Cifrado simétrico de bloque. Usa la misma clave para encriptar y desencriptar. </p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=rijndael" class="btn-explorar"> CIFRAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=rijndael" class="btn-explorar btn-img"> CIFRAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">RIJNDAEL<br>AES</span>
+    </div>
+
+    <!-- 2. Triple DES -->
+    <div class="panel" id="panel-tripledes"
+      style="background-image: url('../img/tripledes.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge simetrico">SIMÉTRICO</span>
+        <h3 class="titulo">TRIPLE<br>DES</h3>
+        <p class="descripcion-algo">Aplica DES tres veces con clave de 168 bits. Compatible y robusto para datos legados.</p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=tripledes" class="btn-explorar"> CIFRAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=tripledes" class="btn-explorar btn-img"> CIFRAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">TRIPLE<br>DES</span>
+    </div>
+
+    <!-- 3. RC2 -->
+    <div class="panel" id="panel-rc2"
+      style="background-image: url('../img/rc2.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge simetrico">SIMÉTRICO</span>
+        <h3 class="titulo">RC2</h3>
+        <p class="descripcion-algo">Cifrado de bloque con clave variable (40–128 bits). Rápido y ligero para datos pequeños.</p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=rc2" class="btn-explorar"> CIFRAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=rc2" class="btn-explorar btn-img"> CIFRAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">RC2</span>
+    </div>
+
+    <!-- 4. RSA -->
+    <div class="panel" id="panel-rsa"
+      style="background-image: url('../img/rsa.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge asimetrico">ASIMÉTRICO</span>
+        <h3 class="titulo">RSA</h3>
+        <p class="descripcion-algo">Cifrado con par de llaves (pública/privada). Ideal para cifrar datos pequeños y enviar claves de forma segura.</p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=rsa" class="btn-explorar"> CIFRAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=rsa" class="btn-explorar btn-img"> CIFRAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">RSA</span>
+    </div>
+
+    <!-- 5. DSA -->
+    <div class="panel" id="panel-dsa"
+      style="background-image: url('../img/dsa.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge asimetrico">ASIMÉTRICO</span>
+        <h3 class="titulo">DSA</h3>
+        <p class="descripcion-algo">Algoritmo de Firma Digital. Permite firmar documentos para verificar autenticidad e integridad.</p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=dsa" class="btn-explorar"> FIRMAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=dsa" class="btn-explorar btn-img"> FIRMAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">DSA</span>
+    </div>
+
+    <!-- 6. ECDH -->
+    <div class="panel" id="panel-ecdh"
+      style="background-image: url('../img/ecdh.png')">
+      <div class="sombra"></div>
+      <div class="informacion">
+        <span class="tipo-badge asimetrico">ASIMÉTRICO</span>
+        <h3 class="titulo">ECDH</h3>
+        <p class="descripcion-algo">Intercambio de claves con Curvas Elípticas. Dos partes generan un secreto compartido sin transmitirlo.</p>
+        <div class="botones-accion">
+          <a href="Archivos.html?algo=ecdh" class="btn-explorar"> CIFRAR ARCHIVO</a>
+          <a href="Imagenes.html?algo=ecdh" class="btn-explorar btn-img"> CIFRAR IMAGEN</a>
+        </div>
+      </div>
+      <span class="etiqueta">ECDH</span>
+    </div>
+
+    <!-- flechas -->
+    <button class="flecha flecha-izq" id="flecha-izq" aria-label="Anterior">&#10094;</button>
+    <button class="flecha flecha-der" id="flecha-der" aria-label="Siguiente">&#10095;</button>
+
+    <!-- cerrar -->
+    <button class="btn-cerrar" id="btn-cerrar" aria-label="Cerrar">&#10005;</button>
+  </main>
+
+  <script src="../Java/java.js"></script>
+</body>
+
+</html>
